@@ -15,4 +15,8 @@ RUN apk add --no-cache \
 ENV XZ_OPT=-e9
 COPY build-static-rsync.sh build-static-rsync.sh
 RUN chmod +x ./build-static-rsync.sh
-RUN bash ./build-static-rsync.sh || (cat /tmp/workspace/rsync-*/config.log && exit 1)
+RUN bash ./build-static-rsync.sh || \
+    (echo "::group::config.log errors" && \
+     grep -iE -C 5 "error:|fatal|cannot find|configure: error" /tmp/workspace/rsync-*/config.log; \
+     echo "::endgroup::"; \
+     exit 1)
