@@ -10,7 +10,7 @@ RUN apk upgrade
 RUN apk add --no-cache \
   gcc make linux-headers musl-dev zlib-dev zlib-static \
   python3-dev curl acl-dev acl-static zstd-static zstd-dev \
-  lz4-static lz4-dev git bash xz jq
+  lz4-static lz4-dev git bash xz grep
 
 ENV XZ_OPT=-e9
 COPY build-static-rsync.sh build-static-rsync.sh
