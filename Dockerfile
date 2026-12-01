@@ -15,4 +15,4 @@ RUN apk add --no-cache \
 ENV XZ_OPT=-e9
 COPY build-static-rsync.sh build-static-rsync.sh
 RUN chmod +x ./build-static-rsync.sh
-RUN bash ./build-static-rsync.sh
+RUN bash ./build-static-rsync.sh || (cat /tmp/workspace/rsync-*/config.log && exit 1)
